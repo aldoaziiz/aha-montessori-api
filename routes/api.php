@@ -547,6 +547,8 @@ Route::middleware([
     Route::get('/milestone-reports/children', [MilestoneProgressReportController::class, 'children']);
     Route::get('/milestone-reports', [MilestoneProgressReportController::class, 'index']);
     Route::post('/milestone-reports', [MilestoneProgressReportController::class, 'store']);
+    Route::put('/milestone-reports/{report}', [MilestoneProgressReportController::class, 'updateDraft']);
+    Route::post('/milestone-reports/{report}/publish', [MilestoneProgressReportController::class, 'publish']);
     Route::get('/milestone-reports/{report}/pdf', [MilestoneProgressReportController::class, 'downloadPdf']);
     Route::get('/milestone-reports/{report}', [MilestoneProgressReportController::class, 'show']);
     Route::delete('/milestone-reports/{report}', [MilestoneProgressReportController::class, 'destroy']);
