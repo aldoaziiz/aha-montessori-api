@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\ActivityController;
 use App\Http\Controllers\API\ActivityPhotoController;
+use App\Http\Controllers\API\ActivityPhotoPrintController;
 use App\Http\Controllers\API\AssessmentDetailController;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\BillingController;
@@ -568,6 +569,21 @@ Route::middleware([
     // ======================
     // ACTIVITY
     // ======================
+
+    Route::get(
+        '/activity-photo-print/children',
+        [ActivityPhotoPrintController::class, 'children']
+    );
+
+    Route::get(
+        '/activity-photo-print/photos',
+        [ActivityPhotoPrintController::class, 'photos']
+    );
+
+    Route::post(
+        '/activity-photo-print/pdf',
+        [ActivityPhotoPrintController::class, 'downloadPdf']
+    );
 
     Route::apiResource(
         'activities',
